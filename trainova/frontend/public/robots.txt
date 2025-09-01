@@ -1,0 +1,44 @@
+# Robots.txt for TrainovaCampus Educational Platform
+# https://trainovacampus.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Allow crawling of main educational content
+Allow: /blogs/
+Allow: /quizzes/
+Allow: /projects/
+Allow: /about
+Allow: /contact
+Allow: /privacy
+Allow: /terms
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /profile/
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+
+# Disallow temporary or dynamic files
+Disallow: /tmp/
+Disallow: /*?*utm_*
+Disallow: /*?*sessionid*
+Disallow: /*?*session*
+
+# Allow specific bots for educational content
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Sitemap location
+Sitemap: https://trainovacampus.com/sitemap.xml
+
+# Crawl delay (optional - adjust if needed)
+Crawl-delay: 1
