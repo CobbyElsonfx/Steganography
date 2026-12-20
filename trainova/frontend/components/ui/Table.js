@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
+import LoadingSpinner from './LoadingSpinner';
 
 const Table = ({
   columns = [],
@@ -127,9 +128,11 @@ const Table = ({
                   colSpan={selectable ? columns.length + 1 : columns.length}
                   className="px-6 py-12 text-center"
                 >
-                  <div className="flex justify-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                  </div>
+                  <LoadingSpinner
+                    size="md"
+                    color="blue"
+                    label="Loading data..."
+                  />
                 </td>
               </tr>
             ) : data.length === 0 ? (

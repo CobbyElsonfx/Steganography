@@ -10,12 +10,11 @@ import CommentsManagement from './admin/CommentsManagement';
 import SystemSettings from './admin/SystemSettings';
 import EmailNotifications from './admin/EmailNotifications';
 import AnalyticsDashboard from './admin/AnalyticsDashboard';
+import LoadingOverlay from './ui/LoadingOverlay';
 
 export default function AdminPanel() {
-  const { user, token } = useAuth();
-  console.log('AdminPanel - User:', user);
-  console.log('AdminPanel - User role:', user?.role);
-  console.log('AdminPanel - Token:', token ? 'Present' : 'Missing');
+  const { user, userProfile, session } = useAuth();
+  const token = session?.access_token;
   
   const [activeTab, setActiveTab] = useState('dashboard');
   const [stats, setStats] = useState({
@@ -31,10 +30,10 @@ export default function AdminPanel() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (user && user.role === 'admin') {
+    if (user && userProfile && userProfile.role === 'admin') {
       fetchAdminStats();
     }
-  }, [user]);
+  }, [user, userProfile]);
 
   const fetchAdminStats = async () => {
     try {
@@ -67,7 +66,7 @@ export default function AdminPanel() {
     }
   };
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !userProfile || userProfile.role !== 'admin') {
     return null;
   }
 
@@ -110,16 +109,16 @@ export default function AdminPanel() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Admin Panel</h1>
-          <p className="text-gray-600 mt-2">Manage your educational platform</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Admin Panel</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-2">Manage your educational platform</p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="bg-white rounded-lg shadow mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow mb-8">
           <nav className="flex space-x-8 px-6" aria-label="Tabs">
             {tabs.map((tab) => (
               <button
@@ -130,8 +129,8 @@ export default function AdminPanel() {
                 }}
                 className={`py-4 px-1 border-b-2 font-medium text-sm ${
                   activeTab === tab.id
-                    ? 'border-blue-500 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    ? 'border-blue-500 text-blue-600 dark:text-blue-400'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600'
                 }`}
               >
                 <div className="flex items-center space-x-2">
@@ -146,30 +145,32 @@ export default function AdminPanel() {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-white rounded-lg shadow">
-          {activeTab === 'dashboard' && loading ? (
-            <div className="flex justify-center items-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-            </div>
-          ) : activeTab === 'dashboard' && error ? (
-            <div className="p-6 text-center">
-              <div className="text-red-600 mb-4">
-                <svg className="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                </svg>
-                <p className="text-lg font-medium">{error}</p>
+        <LoadingOverlay
+          isVisible={activeTab === 'dashboard' && loading}
+          message="Loading admin dashboard..."
+          color="primary"
+        >
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+            {activeTab === 'dashboard' && error ? (
+              <div className="p-6 text-center">
+                <div className="text-red-600 dark:text-red-400 mb-4">
+                  <svg className="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                  </svg>
+                  <p className="text-lg font-medium text-gray-900 dark:text-gray-200">{error}</p>
+                </div>
+                <button
+                  onClick={fetchAdminStats}
+                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                >
+                  Retry
+                </button>
               </div>
-              <button
-                onClick={fetchAdminStats}
-                className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-              >
-                Retry
-              </button>
-            </div>
-          ) : (
-            renderTabContent()
-          )}
-        </div>
+            ) : (
+              renderTabContent()
+            )}
+          </div>
+        </LoadingOverlay>
       </div>
     </div>
   );

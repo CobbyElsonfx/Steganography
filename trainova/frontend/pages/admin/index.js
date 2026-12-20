@@ -3,10 +3,10 @@ import { useAuth } from '../../contexts/AuthContext';
 import AdminPanel from '../../components/AdminPanel';
 
 export default function AdminPage() {
-  const { user } = useAuth();
+  const { user, userProfile } = useAuth();
 
   // Redirect if not admin
-  if (!user || user.role !== 'admin') {
+  if (!user || !userProfile || userProfile.role !== 'admin') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">

@@ -1,0 +1,31 @@
+LSB Steganography Evaluation Report
+========================================
+
+Image quality
+  Mean Squared Error (MSE):              0.00080729
+  Peak Signal-to-Noise Ratio (PSNR):     79.0605 dB
+  Modified pixel channels:               744
+  Total pixel channels:                  921600
+  Percentage of modified channels:       0.080729%
+
+Message embedding capacity
+  Header bits:                           32
+  Maximum message bytes:                 115196
+  Usable message bits:                   921568
+  Hidden message characters:             172
+  Hidden message bytes (UTF-8):          172
+  Hidden message bits:                   1376
+  Header + message bits used:            1408
+  Capacity used:                         0.152778%
+
+Message recovery
+  Original message:                      Meet me at the library at 6pm. This secret message is hidden with LSB steganography. The cover image should look unchanged, while the least significant bits carry the text.
+  Extracted message:                     Meet me at the library at 6pm. This secret message is hidden with LSB steganography. The cover image should look unchanged, while the least significant bits carry the text.
+  Messages match:                        True
+
+Interpretation
+  LSB embedding changes a channel by at most 1 intensity level.
+  A very small MSE and a high PSNR indicate that the cover image
+  and the steganographic image are visually almost identical.
+  Only channels whose original LSB differed from the message bit
+  are modified, so typically about half of the used channels change.

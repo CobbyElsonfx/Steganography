@@ -3,11 +3,13 @@ import { useRouter } from 'next/router';
 import { useAuth } from '../../contexts/AuthContext';
 import Link from 'next/link';
 import Head from 'next/head';
+import BlogSidebar from '../../components/BlogSidebar';
 
 export default function BlogDetail() {
   const router = useRouter();
   const { slug } = router.query;
-  const { user, token } = useAuth();
+  const { user, userProfile, session } = useAuth();
+  const token = session?.access_token;
   const [blog, setBlog] = useState(null);
   const [comments, setComments] = useState([]);
   const [relatedBlogs, setRelatedBlogs] = useState([]);
@@ -226,7 +228,10 @@ export default function BlogDetail() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Main Content */}
+            <div className="flex-1 max-w-4xl">
           
           {/* Breadcrumb */}
           <nav className="flex mb-8" aria-label="Breadcrumb">
@@ -303,7 +308,7 @@ export default function BlogDetail() {
                 <h1 className="text-4xl font-bold text-white leading-tight">
                   {blog.title}
                 </h1>
-                {user?.role === 'admin' && (
+                {userProfile?.role === 'admin' && (
                   <Link
                     href={`/admin?tab=blogs&edit=${blog.id}`}
                     className="shrink-0 inline-flex items-center px-3 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
@@ -528,6 +533,13 @@ export default function BlogDetail() {
           <div className="adsense-slot mt-12">
             <div className="h-24 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
               [Advertisement Space - Footer Banner]
+            </div>
+          </div>
+            </div>
+
+            {/* Sidebar */}
+            <div className="lg:w-80 flex-shrink-0">
+              <BlogSidebar />
             </div>
           </div>
         </div>

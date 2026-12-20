@@ -1,0 +1,7 @@
+image,degradation,method,psnr_db,blur_ksize,blur_sigma,noise_parameter,filter_parameter
+peppers,blur+salt_and_pepper,degraded,16.920648,15,2.5,0.05,
+peppers,blur+salt_and_pepper,inverse,9.623976,15,2.5,0.05,0.001
+peppers,blur+salt_and_pepper,wiener,15.050079,15,2.5,0.05,0.805658;0.194388;0.568737
+peppers,blur+gaussian,degraded,22.707085,15,2.5,8.0,
+peppers,blur+gaussian,inverse,18.734330,15,2.5,8.0,0.001
+peppers,blur+gaussian,wiener,24.992365,15,2.5,8.0,0.047059;0.014576;0.040812

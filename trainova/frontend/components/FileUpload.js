@@ -146,8 +146,8 @@ export default function FileUpload({
       <div
         className={`relative border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
           dragActive 
-            ? 'border-blue-500 bg-blue-50' 
-            : 'border-gray-300 hover:border-gray-400'
+            ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' 
+            : 'border-gray-300 hover:border-gray-400 dark:border-gray-600 dark:hover:border-gray-500'
         } ${uploading ? 'pointer-events-none opacity-75' : ''}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -158,17 +158,17 @@ export default function FileUpload({
           {uploading ? (
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           ) : (
-            <svg className="w-12 h-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+            <svg className="w-12 h-12 text-gray-400 dark:text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48">
               <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
         </div>
 
         <div className="mb-4">
-          <p className="text-lg font-medium text-gray-900">
+          <p className="text-lg font-medium text-gray-900 dark:text-gray-100">
             {uploading ? 'Uploading...' : 'Upload Files'}
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {dragActive 
               ? 'Drop files here' 
               : `Drag and drop files here, or click to select files`
@@ -177,10 +177,10 @@ export default function FileUpload({
         </div>
 
         <div className="mb-4">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             Allowed file types: {allowedTypes.join(', ').toUpperCase()}
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             Maximum file size: {maxSize}MB
           </p>
         </div>
@@ -199,7 +199,7 @@ export default function FileUpload({
         )}
 
         {uploading && (
-          <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
+          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mt-4">
             <div 
               className="bg-blue-600 h-2 rounded-full transition-all duration-300"
               style={{ width: `${uploadProgress}%` }}
@@ -208,8 +208,8 @@ export default function FileUpload({
         )}
 
         {error && (
-          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-md">
-            <p className="text-sm text-red-600">{error}</p>
+          <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-md">
+            <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
           </div>
         )}
       </div>

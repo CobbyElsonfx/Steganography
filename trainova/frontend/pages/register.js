@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useAuth } from '../contexts/AuthContext';
+import GoogleOAuth from '../components/GoogleOAuth';
+import LoadingButton from '../components/ui/LoadingButton';
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -130,18 +132,18 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-secondary-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="text-center">
-          <Link href="/" className="text-3xl font-bold text-blue-600">
-            🎓 Trainova
+          <Link href="/" className="text-3xl font-bold text-primary-400 hover:text-primary-300 transition-colors">
+            🎓 TrainovaCampus
           </Link>
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-3xl font-extrabold text-gray-900 dark:text-white">
             Create your account
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
             Or{' '}
-            <Link href="/login" className="font-medium text-blue-600 hover:text-blue-500">
+            <Link href="/login" className="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 transition-colors">
               sign in to your existing account
             </Link>
           </p>
@@ -149,10 +151,10 @@ export default function Register() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+        <div className="bg-white dark:bg-secondary-800 py-8 px-4 shadow-xl sm:rounded-lg sm:px-10 border border-gray-200 dark:border-secondary-700">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {registerError && (
-              <div className="bg-red-50 border border-red-200 rounded-md p-4">
+              <div className="bg-red-900/50 border border-red-700 rounded-md p-4">
                 <div className="flex">
                   <div className="flex-shrink-0">
                     <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
@@ -160,7 +162,7 @@ export default function Register() {
                     </svg>
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm text-red-800">{registerError}</p>
+                    <p className="text-sm text-red-200">{registerError}</p>
                   </div>
                 </div>
               </div>
@@ -168,7 +170,7 @@ export default function Register() {
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor="first_name" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="first_name" className="block text-sm font-medium text-gray-200">
                   First Name
                 </label>
                 <div className="mt-1">
@@ -180,19 +182,19 @@ export default function Register() {
                     required
                     value={formData.first_name}
                     onChange={handleChange}
-                    className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                      errors.first_name ? 'border-red-300' : 'border-gray-300'
+                    className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                      errors.first_name ? 'border-red-500' : 'border-secondary-600'
                     }`}
                     placeholder="Enter your first name"
                   />
                   {errors.first_name && (
-                    <p className="mt-2 text-sm text-red-600">{errors.first_name}</p>
+                    <p className="mt-2 text-sm text-red-400">{errors.first_name}</p>
                   )}
                 </div>
               </div>
 
               <div>
-                <label htmlFor="last_name" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="last_name" className="block text-sm font-medium text-gray-200">
                   Last Name
                 </label>
                 <div className="mt-1">
@@ -204,20 +206,20 @@ export default function Register() {
                     required
                     value={formData.last_name}
                     onChange={handleChange}
-                    className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                      errors.last_name ? 'border-red-300' : 'border-gray-300'
+                    className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                      errors.last_name ? 'border-red-500' : 'border-secondary-600'
                     }`}
                     placeholder="Enter your last name"
                   />
                   {errors.last_name && (
-                    <p className="mt-2 text-sm text-red-600">{errors.last_name}</p>
+                    <p className="mt-2 text-sm text-red-400">{errors.last_name}</p>
                   )}
                 </div>
               </div>
             </div>
 
             <div>
-              <label htmlFor="username" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="username" className="block text-sm font-medium text-gray-200">
                 Username
               </label>
               <div className="mt-1">
@@ -229,19 +231,19 @@ export default function Register() {
                   required
                   value={formData.username}
                   onChange={handleChange}
-                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                    errors.username ? 'border-red-300' : 'border-gray-300'
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                    errors.username ? 'border-red-500' : 'border-secondary-600'
                   }`}
                   placeholder="Choose a unique username"
                 />
                 {errors.username && (
-                  <p className="mt-2 text-sm text-red-600">{errors.username}</p>
+                  <p className="mt-2 text-sm text-red-400">{errors.username}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-200">
                 Email Address
               </label>
               <div className="mt-1">
@@ -253,19 +255,19 @@ export default function Register() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                    errors.email ? 'border-red-300' : 'border-gray-300'
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                    errors.email ? 'border-red-500' : 'border-secondary-600'
                   }`}
                   placeholder="Enter your email address"
                 />
                 {errors.email && (
-                  <p className="mt-2 text-sm text-red-600">{errors.email}</p>
+                  <p className="mt-2 text-sm text-red-400">{errors.email}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="institution" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="institution" className="block text-sm font-medium text-gray-200">
                 Institution
               </label>
               <div className="mt-1">
@@ -277,19 +279,19 @@ export default function Register() {
                   required
                   value={formData.institution}
                   onChange={handleChange}
-                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                    errors.institution ? 'border-red-300' : 'border-gray-300'
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                    errors.institution ? 'border-red-500' : 'border-secondary-600'
                   }`}
                   placeholder="Enter your school/institution name"
                 />
                 {errors.institution && (
-                  <p className="mt-2 text-sm text-red-600">{errors.institution}</p>
+                  <p className="mt-2 text-sm text-red-400">{errors.institution}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="level" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="level" className="block text-sm font-medium text-gray-200">
                 Education Level
               </label>
               <div className="mt-1">
@@ -299,8 +301,8 @@ export default function Register() {
                   required
                   value={formData.level}
                   onChange={handleChange}
-                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                    errors.level ? 'border-red-300' : 'border-gray-300'
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                    errors.level ? 'border-red-500' : 'border-secondary-600'
                   }`}
                 >
                   {educationLevels.map((level) => (
@@ -310,13 +312,13 @@ export default function Register() {
                   ))}
                 </select>
                 {errors.level && (
-                  <p className="mt-2 text-sm text-red-600">{errors.level}</p>
+                  <p className="mt-2 text-sm text-red-400">{errors.level}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-200">
                 Password
               </label>
               <div className="mt-1">
@@ -328,19 +330,19 @@ export default function Register() {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                    errors.password ? 'border-red-300' : 'border-gray-300'
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                    errors.password ? 'border-red-500' : 'border-secondary-600'
                   }`}
                   placeholder="Create a strong password"
                 />
                 {errors.password && (
-                  <p className="mt-2 text-sm text-red-600">{errors.password}</p>
+                  <p className="mt-2 text-sm text-red-400">{errors.password}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-200">
                 Confirm Password
               </label>
               <div className="mt-1">
@@ -352,56 +354,65 @@ export default function Register() {
                   required
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-                    errors.confirmPassword ? 'border-red-300' : 'border-gray-300'
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm bg-secondary-700 text-white ${
+                    errors.confirmPassword ? 'border-red-500' : 'border-secondary-600'
                   }`}
                   placeholder="Confirm your password"
                 />
                 {errors.confirmPassword && (
-                  <p className="mt-2 text-sm text-red-600">{errors.confirmPassword}</p>
+                  <p className="mt-2 text-sm text-red-400">{errors.confirmPassword}</p>
                 )}
               </div>
             </div>
 
             <div>
-              <button
+              <LoadingButton
                 type="submit"
-                disabled={isLoading}
-                className={`w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${
-                  isLoading
-                    ? 'bg-blue-400 cursor-not-allowed'
-                    : 'bg-blue-600 hover:bg-blue-700'
-                }`}
+                loading={isLoading}
+                loadingText="Creating account..."
+                className="w-full"
+                variant="primary"
+                size="md"
               >
-                {isLoading ? (
-                  <div className="flex items-center">
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Creating account...
-                  </div>
-                ) : (
-                  'Create Account'
-                )}
-              </button>
+                Create Account
+              </LoadingButton>
+            </div>
+
+            {/* Divider */}
+            <div className="relative mt-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-secondary-600" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-secondary-800 text-gray-400">Or continue with</span>
+              </div>
+            </div>
+
+            {/* Google OAuth Button */}
+            <div className="mt-6">
+              <GoogleOAuth
+                onError={(error) => {
+                  setRegisterError(error);
+                }}
+                buttonText="Sign up with Google"
+              />
             </div>
           </form>
 
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300" />
+                <div className="w-full border-t border-secondary-600" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Already have an account?</span>
+                <span className="px-2 bg-secondary-800 text-gray-400">Already have an account?</span>
               </div>
             </div>
 
             <div className="mt-6">
               <Link
                 href="/login"
-                className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                className="w-full flex justify-center py-2 px-4 border border-secondary-600 rounded-md shadow-sm bg-secondary-700 text-sm font-medium text-gray-200 hover:bg-secondary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
               >
                 Sign in to existing account
               </Link>
@@ -410,13 +421,13 @@ export default function Register() {
 
           <div className="mt-6">
             <div className="text-center">
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-400">
                 By creating an account, you agree to our{' '}
-                <Link href="/terms" className="text-blue-600 hover:text-blue-500">
+                <Link href="/terms" className="text-primary-400 hover:text-primary-300">
                   Terms of Service
                 </Link>{' '}
                 and{' '}
-                <Link href="/privacy" className="text-blue-600 hover:text-blue-500">
+                <Link href="/privacy" className="text-primary-400 hover:text-primary-300">
                   Privacy Policy
                 </Link>
               </p>

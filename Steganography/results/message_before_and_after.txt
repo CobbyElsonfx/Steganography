@@ -1,0 +1,7 @@
+Original message:
+Meet me at the library at 6pm. This secret message is hidden with LSB steganography. The cover image should look unchanged, while the least significant bits carry the text.
+
+Extracted message:
+Meet me at the library at 6pm. This secret message is hidden with LSB steganography. The cover image should look unchanged, while the least significant bits carry the text.
+
+Match: True

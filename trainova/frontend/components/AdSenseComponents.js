@@ -15,20 +15,20 @@ export const HeaderBannerAd = ({ className = "" }) => {
   return (
     <div className={`adsense-slot ${className}`}>
       {/* Development placeholder - replace with actual AdSense code */}
-      <div className="h-24 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
+      <div className="h-24 bg-secondary-100  dark:bg-secondary-800/30 border border-secondary-300 text-secondary-600 dark:border-secondary-700 rounded-lg flex items-center justify-center dark:text-secondary-400 text-sm">
         [Advertisement Space - Header Banner 728x90]
       </div>
       
       {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      
       <ins className="adsbygoogle"
            style={{display: 'block'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="auto"
            data-full-width-responsive="true">
       </ins>
-      */}
+     
     </div>
   );
 };
@@ -44,19 +44,17 @@ export const SidebarRectangleAd = ({ className = "" }) => {
   return (
     <div className={`adsense-slot ${className}`}>
       {/* Development placeholder */}
-      <div className="h-64 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
+      <div className="h-64 bg-secondary-100 dark:bg-secondary-800/30 border border-secondary-300 dark:border-secondary-700 text-secondary-600 rounded-lg flex items-center justify-center dark:text-secondary-400 text-sm">
         [Advertisement Space - Sidebar 300x250]
       </div>
       
-      {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      {/* Actual AdSense code */}
       <ins className="adsbygoogle"
            style={{display: 'block'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="rectangle">
       </ins>
-      */}
     </div>
   );
 };
@@ -72,19 +70,17 @@ export const SidebarSkyscraperAd = ({ className = "" }) => {
   return (
     <div className={`adsense-slot ${className}`}>
       {/* Development placeholder */}
-      <div className="h-96 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
+      <div className="h-96 bg-secondary-100 dark:bg-secondary-800/30 border border-secondary-300 dark:border-secondary-700 rounded-lg flex items-center justify-center text-secondary-600 dark:text-secondary-400 text-sm">
         [Advertisement Space - Skyscraper 160x600]
       </div>
       
-      {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      {/* Actual AdSense code */}
       <ins className="adsbygoogle"
            style={{display: 'block'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="skyscraper">
       </ins>
-      */}
     </div>
   );
 };
@@ -100,20 +96,18 @@ export const InArticleAd = ({ className = "" }) => {
   return (
     <div className={`adsense-slot my-8 ${className}`}>
       {/* Development placeholder */}
-      <div className="h-32 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
+      <div className="h-32 bg-secondary-100 dark:bg-secondary-800/30 border border-secondary-300 dark:border-secondary-700 rounded-lg flex items-center justify-center text-secondary-600 dark:text-secondary-400 text-sm">
         [Advertisement Space - In-Article Responsive]
       </div>
       
-      {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      {/* Actual AdSense code */}
       <ins className="adsbygoogle"
            style={{display: 'block', textAlign: 'center'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="fluid"
            data-ad-layout-key="-fb+5w+4e-db+86">
       </ins>
-      */}
     </div>
   );
 };
@@ -129,20 +123,18 @@ export const FooterBannerAd = ({ className = "" }) => {
   return (
     <div className={`adsense-slot ${className}`}>
       {/* Development placeholder */}
-      <div className="h-24 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
+      <div className="h-24 bg-secondary-100 dark:bg-secondary-800/30 border border-secondary-300 dark:border-secondary-700 rounded-lg flex items-center justify-center text-secondary-600 dark:text-secondary-400 text-sm">
         [Advertisement Space - Footer Banner 728x90]
       </div>
       
-      {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      {/* Actual AdSense code */}
       <ins className="adsbygoogle"
            style={{display: 'block'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="auto"
            data-full-width-responsive="true">
       </ins>
-      */}
     </div>
   );
 };
@@ -158,19 +150,17 @@ export const MobileBannerAd = ({ className = "" }) => {
   return (
     <div className={`adsense-slot block md:hidden ${className}`}>
       {/* Development placeholder */}
-      <div className="h-16 bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm">
+      <div className="h-16 bg-secondary-100 dark:bg-secondary-800/30 border border-secondary-300 dark:border-secondary-700 rounded-lg flex items-center justify-center text-secondary-600 dark:text-secondary-400 text-sm">
         [Advertisement Space - Mobile Banner 320x50]
       </div>
       
-      {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      {/* Actual AdSense code */}
       <ins className="adsbygoogle"
            style={{display: 'block'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="banner">
       </ins>
-      */}
     </div>
   );
 };
@@ -186,20 +176,18 @@ export const ResponsiveDisplayAd = ({ className = "", height = "h-32" }) => {
   return (
     <div className={`adsense-slot ${className}`}>
       {/* Development placeholder */}
-      <div className={`${height} bg-secondary-800/30 border border-secondary-700 rounded-lg flex items-center justify-center text-secondary-400 text-sm`}>
+      <div className={`${height} bg-secondary-100 dark:bg-secondary-800/30 border border-secondary-300 dark:border-secondary-700 rounded-lg flex items-center justify-center text-secondary-600 dark:text-secondary-400 text-sm`}>
         [Advertisement Space - Responsive Display]
       </div>
       
-      {/* Actual AdSense code (uncomment when ready) */}
-      {/*
+      {/* Actual AdSense code */}
       <ins className="adsbygoogle"
            style={{display: 'block'}}
-           data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+           data-ad-client="ca-pub-1983131452016590"
            data-ad-slot="YOUR_AD_SLOT_ID"
            data-ad-format="auto"
            data-full-width-responsive="true">
       </ins>
-      */}
     </div>
   );
 };
@@ -207,18 +195,20 @@ export const ResponsiveDisplayAd = ({ className = "", height = "h-32" }) => {
 // AdSense Script Loader Component
 export const AdSenseScript = () => {
   useEffect(() => {
-    // Only load in production when you have your AdSense account
-    if (process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID) {
-      const script = document.createElement('script');
-      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`;
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      document.head.appendChild(script);
+    // Load AdSense script with the provided client ID
+    const script = document.createElement('script');
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1983131452016590';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
 
-      return () => {
-        document.head.removeChild(script);
-      };
-    }
+    return () => {
+      // Clean up script when component unmounts
+      const existingScript = document.querySelector('script[src*="adsbygoogle.js"]');
+      if (existingScript) {
+        document.head.removeChild(existingScript);
+      }
+    };
   }, []);
 
   return null;

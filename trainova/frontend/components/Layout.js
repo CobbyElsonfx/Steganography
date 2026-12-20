@@ -2,14 +2,31 @@ import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import FullScreenLoader from './ui/FullScreenLoader';
+import LoadingSpinner from './ui/LoadingSpinner';
+import ModeToggle from "../components/mode-toggle"
 
 const Layout = ({ children }) => {
-  const { user, logout, isAdmin, isContributor } = useAuth();
+  const { user, userProfile, loading, logout, forceLogout, isAdmin, isContributor, authState } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    try {
+      console.log('🔄 Layout: Starting logout...');
+      await logout();
+      setIsMobileMenuOpen(false);
+      console.log('✅ Layout: Logout completed');
+    } catch (error) {
+      console.error('❌ Layout: Logout error:', error);
+      // Force close mobile menu even if logout fails
+      setIsMobileMenuOpen(false);
+    }
+  };
+
+  const handleForceLogout = () => {
+    console.log('🚨 Layout: Force logout triggered');
+    forceLogout();
     setIsMobileMenuOpen(false);
   };
 
@@ -21,16 +38,20 @@ const Layout = ({ children }) => {
     setIsMobileMenuOpen(false);
   };
 
+  // Show a minimal loading state in the header while auth is initializing
+  // This allows the page content to load while auth is being determined
+  const showAuthLoading = loading && !user;
+
   return (
-    <div className="min-h-screen bg-secondary-900 text-gray-100">
+    <div className="min-h-screen bg-white text-gray-900 dark:bg-secondary-900 dark:text-gray-100">
       {/* Navigation */}
-      <nav className="bg-secondary-800 border-b border-secondary-700">
+      <nav className="bg-white border-b border-gray-200 dark:bg-secondary-800 dark:border-secondary-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             {/* Logo and main nav */}
             <div className="flex">
               <div className="flex-shrink-0 flex items-center">
-                <Link href="/" className="text-2xl font-bold text-primary-400">
+                <Link href="/" className="text-2xl font-bold text-primary-600 dark:text-primary-400">
                   🎓 TrainovaCampus
                 </Link>
               </div>
@@ -41,8 +62,8 @@ const Layout = ({ children }) => {
                   href="/" 
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                     router.pathname === '/' 
-                      ? 'border-primary-500 text-white' 
-                      : 'border-transparent text-gray-300 hover:text-white hover:border-secondary-500'
+                      ? 'border-primary-500 text-gray-900 dark:text-white' 
+                      : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-300 dark:hover:text-white dark:hover:border-secondary-500'
                   }`}
                 >
                   Home
@@ -51,8 +72,8 @@ const Layout = ({ children }) => {
                   href="/blogs" 
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                     router.pathname.startsWith('/blogs') 
-                      ? 'border-primary-500 text-white' 
-                      : 'border-transparent text-gray-300 hover:text-white hover:border-secondary-500'
+                      ? 'border-primary-500 text-gray-900 dark:text-white' 
+                      : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-300 dark:hover:text-white dark:hover:border-secondary-500'
                   }`}
                 >
                   Blogs
@@ -61,8 +82,8 @@ const Layout = ({ children }) => {
                   href="/quizzes" 
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                     router.pathname.startsWith('/quizzes') 
-                      ? 'border-primary-500 text-white' 
-                      : 'border-transparent text-gray-300 hover:text-white hover:border-secondary-500'
+                      ? 'border-primary-500 text-gray-900 dark:text-white' 
+                      : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-300 dark:hover:text-white dark:hover:border-secondary-500'
                   }`}
                 >
                   Quizzes
@@ -71,8 +92,8 @@ const Layout = ({ children }) => {
                   href="/projects" 
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                     router.pathname.startsWith('/projects') 
-                      ? 'border-primary-500 text-white' 
-                      : 'border-transparent text-gray-300 hover:text-white hover:border-secondary-500'
+                      ? 'border-primary-500 text-gray-900 dark:text-white' 
+                      : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-300 dark:hover:text-white dark:hover:border-secondary-500'
                   }`}
                 >
                   Projects
@@ -81,8 +102,8 @@ const Layout = ({ children }) => {
                   href={{ pathname: '/blogs', query: { category: 'Scholarships' } }}
                   className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                     router.query?.category === 'Scholarships' && router.pathname.startsWith('/blogs')
-                      ? 'border-primary-500 text-white' 
-                      : 'border-transparent text-gray-300 hover:text-white hover:border-secondary-500'
+                      ? 'border-primary-500 text-gray-900 dark:text-white' 
+                      : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-300 dark:hover:text-white dark:hover:border-secondary-500'
                   }`}
                 >
                   Scholarships
@@ -92,8 +113,8 @@ const Layout = ({ children }) => {
                     href="/admin" 
                     className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
                       router.pathname.startsWith('/admin') 
-                        ? 'border-primary-500 text-white' 
-                        : 'border-transparent text-gray-300 hover:text-white hover:border-secondary-500'
+                        ? 'border-primary-500 text-gray-900 dark:text-white' 
+                        : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-300 dark:hover:text-white dark:hover:border-secondary-500'
                     }`}
                   >
                     Admin
@@ -104,31 +125,57 @@ const Layout = ({ children }) => {
 
             {/* Right side - Auth buttons or user menu */}
             <div className="hidden sm:ml-6 sm:flex sm:items-center">
-              {user ? (
+              {showAuthLoading ? (
+                <div className="flex items-center space-x-4">
+                  <LoadingSpinner
+                    size="xs"
+                    color="primary-light"
+                    variant="inline"
+                    label="Loading..."
+                    showLabel={true}
+                  />
+                </div>
+              ) : user ? (
                 <div className="ml-3 relative">
                   <div className="flex items-center space-x-4">
                     <Link 
                       href="/dashboard" 
-                      className="text-gray-200 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
+                      className="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium"
                     >
                       Dashboard
                     </Link>
                     <Link 
                       href="/profile" 
-                      className="text-gray-200 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
+                      className="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium"
                     >
                       Profile
                     </Link>
+                    <ModeToggle />
                     <div className="flex items-center space-x-2">
-                      <span className="text-sm text-gray-300">
-                        {user.first_name} {user.last_name}
+                      <span className="text-sm text-gray-500 dark:text-gray-300">
+                        {userProfile?.first_name || user.email?.split('@')[0]} {userProfile?.last_name || ''}
                       </span>
-                      <button
-                        onClick={handleLogout}
-                        className="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out"
-                      >
-                        Logout
-                      </button>
+                      <div className="flex flex-col space-y-2">
+                        <button
+                          onClick={handleLogout}
+                          disabled={authState.isLoggingOut}
+                          className={`px-4 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out ${
+                            authState.isLoggingOut
+                              ? 'bg-gray-500 cursor-not-allowed text-white'
+                              : 'bg-primary-600 hover:bg-primary-700 text-white'
+                          }`}
+                        >
+                          {authState.isLoggingOut ? 'Logging out...' : 'Logout'}
+                        </button>
+                        {authState.isLoggingOut && (
+                          <button
+                            onClick={handleForceLogout}
+                            className="px-3 py-1 rounded-md text-xs font-medium bg-red-600 hover:bg-red-700 text-white transition duration-150 ease-in-out"
+                          >
+                            Force Logout
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -136,7 +183,7 @@ const Layout = ({ children }) => {
                 <div className="flex items-center space-x-4">
                   <Link 
                     href="/login" 
-                    className="text-gray-200 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
+                    className="text-gray-700 hover:text-gray-900 dark:text-gray-200 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium"
                   >
                     Login
                   </Link>
@@ -146,6 +193,7 @@ const Layout = ({ children }) => {
                   >
                     Sign Up
                   </Link>
+                  <ModeToggle />
                 </div>
               )}
             </div>
@@ -154,7 +202,7 @@ const Layout = ({ children }) => {
             <div className="flex items-center sm:hidden">
               <button
                 onClick={toggleMobileMenu}
-                className="inline-flex items-center justify-center p-2 rounded-md text-gray-300 hover:text-white hover:bg-secondary-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
+                className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-secondary-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
               >
                 <span className="sr-only">Open main menu</span>
                 {isMobileMenuOpen ? (
@@ -173,14 +221,14 @@ const Layout = ({ children }) => {
 
         {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <div className="sm:hidden bg-secondary-800 border-t border-secondary-700">
+          <div className="sm:hidden bg-white border-t border-gray-200 dark:bg-secondary-800 dark:border-secondary-700">
             <div className="pt-2 pb-3 space-y-1">
               <Link 
                 href="/" 
                 className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                   router.pathname === '/' 
-                    ? 'bg-secondary-700 border-primary-500 text-white' 
-                    : 'border-transparent text-gray-300 hover:bg-secondary-700 hover:border-secondary-600 hover:text-white'
+                    ? 'bg-gray-100 border-primary-500 text-gray-900 dark:bg-secondary-700 dark:text-white' 
+                    : 'border-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-secondary-700 dark:hover:border-secondary-600 dark:hover:text-white'
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -190,8 +238,8 @@ const Layout = ({ children }) => {
                 href="/blogs" 
                 className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                   router.pathname.startsWith('/blogs') 
-                    ? 'bg-secondary-700 border-primary-500 text-white' 
-                    : 'border-transparent text-gray-300 hover:bg-secondary-700 hover:border-secondary-600 hover:text-white'
+                    ? 'bg-gray-100 border-primary-500 text-gray-900 dark:bg-secondary-700 dark:text-white' 
+                    : 'border-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-secondary-700 dark:hover:border-secondary-600 dark:hover:text-white'
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -201,8 +249,8 @@ const Layout = ({ children }) => {
                 href="/quizzes" 
                 className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                   router.pathname.startsWith('/quizzes') 
-                    ? 'bg-secondary-700 border-primary-500 text-white' 
-                    : 'border-transparent text-gray-300 hover:bg-secondary-700 hover:border-secondary-600 hover:text-white'
+                    ? 'bg-gray-100 border-primary-500 text-gray-900 dark:bg-secondary-700 dark:text-white' 
+                    : 'border-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-secondary-700 dark:hover:border-secondary-600 dark:hover:text-white'
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -212,8 +260,8 @@ const Layout = ({ children }) => {
                 href="/projects" 
                 className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                   router.pathname.startsWith('/projects') 
-                    ? 'bg-secondary-700 border-primary-500 text-white' 
-                    : 'border-transparent text-gray-300 hover:bg-secondary-700 hover:border-secondary-600 hover:text-white'
+                    ? 'bg-gray-100 border-primary-500 text-gray-900 dark:bg-secondary-700 dark:text-white' 
+                    : 'border-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-secondary-700 dark:hover:border-secondary-600 dark:hover:text-white'
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -223,8 +271,8 @@ const Layout = ({ children }) => {
                 href={{ pathname: '/blogs', query: { category: 'Scholarships' } }} 
                 className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                   router.query?.category === 'Scholarships' && router.pathname.startsWith('/blogs')
-                    ? 'bg-secondary-700 border-primary-500 text-white' 
-                    : 'border-transparent text-gray-300 hover:bg-secondary-700 hover:border-secondary-600 hover:text-white'
+                    ? 'bg-gray-100 border-primary-500 text-gray-900 dark:bg-secondary-700 dark:text-white' 
+                    : 'border-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-secondary-700 dark:hover:border-secondary-600 dark:hover:text-white'
                 }`}
                 onClick={closeMobileMenu}
               >
@@ -235,8 +283,8 @@ const Layout = ({ children }) => {
                   href="/admin" 
                   className={`block pl-3 pr-4 py-2 border-l-4 text-base font-medium ${
                     router.pathname.startsWith('/admin') 
-                      ? 'bg-secondary-700 border-primary-500 text-white' 
-                      : 'border-transparent text-gray-300 hover:bg-secondary-700 hover:border-secondary-600 hover:text-white'
+                      ? 'bg-gray-100 border-primary-500 text-gray-900 dark:bg-secondary-700 dark:text-white' 
+                      : 'border-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-secondary-700 dark:hover:border-secondary-600 dark:hover:text-white'
                   }`}
                   onClick={closeMobileMenu}
                 >
@@ -247,42 +295,71 @@ const Layout = ({ children }) => {
             
             {/* Mobile auth section */}
             <div className="pt-4 pb-3 border-t border-secondary-700">
-              {user ? (
+              {showAuthLoading ? (
+                <div className="px-4 py-2">
+                  <LoadingSpinner
+                    size="xs"
+                    color="primary-light"
+                    variant="inline"
+                    label="Loading..."
+                    showLabel={true}
+                  />
+                </div>
+              ) : user ? (
                 <div className="space-y-2">
                   <div className="px-4 py-2">
-                    <p className="text-base font-medium text-gray-100">
-                      {user.first_name} {user.last_name}
+                    <p className="text-base font-medium text-gray-900 dark:text-gray-100">
+                      {userProfile?.first_name || user.email?.split('@')[0]} {userProfile?.last_name || ''}
                     </p>
-                    <p className="text-sm text-gray-400">{user.email}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{user.email}</p>
                   </div>
                   <div className="space-y-1">
                     <Link 
                       href="/dashboard" 
-                      className="block px-4 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-secondary-700"
+                      className="block px-4 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-secondary-700"
                       onClick={closeMobileMenu}
                     >
                       Dashboard
                     </Link>
                     <Link 
                       href="/profile" 
-                      className="block px-4 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-secondary-700"
+                      className="block px-4 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-secondary-700"
                       onClick={closeMobileMenu}
                     >
                       Profile
                     </Link>
-                    <button
-                      onClick={handleLogout}
-                      className="block w-full text-left px-4 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-md"
-                    >
-                      Logout
-                    </button>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between px-4 py-2">
+                        <span className="text-sm text-gray-500 dark:text-gray-400">Theme:</span>
+                        <ModeToggle />
+                      </div>
+                      <button
+                        onClick={handleLogout}
+                        disabled={authState.isLoggingOut}
+                        className={`block w-full text-left px-4 py-2 text-base font-medium rounded-md ${
+                          authState.isLoggingOut
+                            ? 'bg-gray-500 cursor-not-allowed text-white'
+                            : 'text-white bg-primary-600 hover:bg-primary-700'
+                        }`}
+                      >
+                        {authState.isLoggingOut ? 'Logging out...' : 'Logout'}
+                      </button>
+                      {authState.isLoggingOut && (
+                        <button
+                          onClick={handleForceLogout}
+                          className="block w-full text-left px-4 py-2 text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700"
+                        >
+                          Force Logout
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-1">
                   <Link 
                     href="/login" 
-                    className="block px-4 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-secondary-700"
+                    className="block px-4 py-2 text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-secondary-700"
                     onClick={closeMobileMenu}
                   >
                     Login
@@ -294,6 +371,7 @@ const Layout = ({ children }) => {
                   >
                     Sign Up
                   </Link>
+                  <ModeToggle />
                 </div>
               )}
             </div>
@@ -307,12 +385,12 @@ const Layout = ({ children }) => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-secondary-900 text-gray-200 border-t border-secondary-800">
+      <footer className="bg-gray-50 text-gray-700 border-t border-gray-200 dark:bg-secondary-900 dark:text-gray-200 dark:border-secondary-800">
         <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 md:col-span-2">
               <h3 className="text-lg font-semibold mb-4">🎓 TrainovaCampus</h3>
-              <p className="text-gray-400 mb-4">
+              <p className="text-gray-600 dark:text-gray-400 mb-4">
                 Empowering Ghanaian students with comprehensive educational resources, 
                 exam preparation, and project materials for academic success.
               </p>
@@ -344,17 +422,17 @@ const Layout = ({ children }) => {
               </h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/blogs" className="text-gray-300 hover:text-white">
+                  <Link href="/blogs" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     Blog Posts
                   </Link>
                 </li>
                 <li>
-                  <Link href="/quizzes" className="text-gray-300 hover:text-white">
+                  <Link href="/quizzes" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     Practice Quizzes
                   </Link>
                 </li>
                 <li>
-                  <Link href="/projects" className="text-gray-300 hover:text-white">
+                  <Link href="/projects" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     Project Repository
                   </Link>
                 </li>
@@ -367,22 +445,22 @@ const Layout = ({ children }) => {
               </h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/contact" className="text-gray-300 hover:text-white">
+                  <Link href="/contact" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     Contact Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="text-gray-300 hover:text-white">
+                  <Link href="/about" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="text-gray-300 hover:text-white">
+                  <Link href="/privacy" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="text-gray-300 hover:text-white">
+                  <Link href="/terms" className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">
                     Terms of Service
                   </Link>
                 </li>
@@ -391,7 +469,7 @@ const Layout = ({ children }) => {
           </div>
           
           <div className="mt-8 pt-8 border-t border-secondary-800">
-            <p className="text-gray-500 text-sm text-center">
+            <p className="text-gray-500 dark:text-gray-400 text-sm text-center">
               © 2024 TrainovaCampus. All rights reserved. Empowering Ghanaian students for academic excellence.
             </p>
           </div>

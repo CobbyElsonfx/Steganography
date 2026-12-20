@@ -19,7 +19,7 @@ import {
 
 const AdminLayout = ({ children, title = 'Admin Dashboard' }) => {
   const router = useRouter();
-  const { user, logout } = useAuth();
+  const { user, userProfile, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [notifications, setNotifications] = useState([]);
@@ -39,10 +39,10 @@ const AdminLayout = ({ children, title = 'Admin Dashboard' }) => {
 
   // Check admin access
   useEffect(() => {
-    if (user && user.role !== 'admin') {
+    if (user && userProfile && userProfile.role !== 'admin') {
       router.push('/');
     }
-  }, [user, router]);
+  }, [user, userProfile, router]);
 
   // Generate breadcrumbs
   const generateBreadcrumbs = () => {
@@ -78,7 +78,7 @@ const AdminLayout = ({ children, title = 'Admin Dashboard' }) => {
     }
   };
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !userProfile || userProfile.role !== 'admin') {
     return null;
   }
 

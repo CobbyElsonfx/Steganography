@@ -5,7 +5,8 @@ import Head from 'next/head';
 
 export default function CreateBlog() {
   const router = useRouter();
-  const { user, token } = useAuth();
+  const { user, userProfile, session } = useAuth();
+  const token = session?.access_token;
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
@@ -32,7 +33,7 @@ export default function CreateBlog() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!user || user.role !== 'admin') {
+    if (!user || !userProfile || userProfile.role !== 'admin') {
       alert('Only admins can create blogs');
       return;
     }
@@ -79,7 +80,7 @@ export default function CreateBlog() {
     }
   };
 
-  if (!user || user.role !== 'admin') {
+  if (!user || !userProfile || userProfile.role !== 'admin') {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">

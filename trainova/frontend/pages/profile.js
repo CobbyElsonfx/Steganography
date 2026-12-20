@@ -62,20 +62,38 @@ export default function Profile() {
 
       if (quizzesRes.ok) {
         const quizzesData = await quizzesRes.json();
-        setActivity(prev => ({ ...prev, quizAttempts: quizzesData.slice(0, 5) }));
+        // Ensure data is an array and extract the correct property
+        const quizAttempts = Array.isArray(quizzesData) ? quizzesData : 
+                           (quizzesData?.data && Array.isArray(quizzesData.data)) ? quizzesData.data : 
+                           (quizzesData?.quizAttempts && Array.isArray(quizzesData.quizAttempts)) ? quizzesData.quizAttempts : [];
+        setActivity(prev => ({ ...prev, quizAttempts: quizAttempts.slice(0, 5) }));
       }
 
       if (downloadsRes.ok) {
         const downloadsData = await downloadsRes.json();
-        setActivity(prev => ({ ...prev, downloads: downloadsData.slice(0, 5) }));
+        // Ensure data is an array and extract the correct property
+        const downloads = Array.isArray(downloadsData) ? downloadsData : 
+                        (downloadsData?.data && Array.isArray(downloadsData.data)) ? downloadsData.data : 
+                        (downloadsData?.downloads && Array.isArray(downloadsData.downloads)) ? downloadsData.downloads : [];
+        setActivity(prev => ({ ...prev, downloads: downloads.slice(0, 5) }));
       }
 
       if (commentsRes.ok) {
         const commentsData = await commentsRes.json();
-        setActivity(prev => ({ ...prev, comments: commentsData.slice(0, 5) }));
+        // Ensure data is an array and extract the correct property
+        const comments = Array.isArray(commentsData) ? commentsData : 
+                       (commentsData?.data && Array.isArray(commentsData.data)) ? commentsData.data : 
+                       (commentsData?.comments && Array.isArray(commentsData.comments)) ? commentsData.comments : [];
+        setActivity(prev => ({ ...prev, comments: comments.slice(0, 5) }));
       }
     } catch (error) {
       console.error('Error fetching user activity:', error);
+      // Set empty arrays on error to prevent further issues
+      setActivity({
+        quizAttempts: [],
+        downloads: [],
+        comments: []
+      });
     }
   };
 
@@ -138,10 +156,10 @@ export default function Profile() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-gray-900">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Access Denied</h1>
-          <p className="text-gray-600 mb-6">Please log in to access your profile.</p>
+          <h1 className="text-2xl font-bold text-white mb-4">Access Denied</h1>
+          <p className="text-gray-300 mb-6">Please log in to access your profile.</p>
         </div>
       </div>
     );
@@ -169,16 +187,16 @@ export default function Profile() {
   return (
     <>
       <Head>
-        <title>Profile - Trainova</title>
-        <meta name="description" content="Manage your Trainova account profile and settings" />
+        <title>Profile - TrainovaCampus</title>
+        <meta name="description" content="Manage your TrainovaCampus account profile and settings" />
       </Head>
 
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen bg-gray-900 py-8">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Header */}
             <div className="mb-8">
-              <h1 className="text-3xl font-bold text-gray-900">Profile Settings</h1>
-              <p className="text-gray-600 mt-2">Manage your account information and preferences</p>
+              <h1 className="text-3xl font-bold text-white">Profile Settings</h1>
+              <p className="text-gray-300 mt-2">Manage your account information and preferences</p>
             </div>
 
             {/* Message Display */}
@@ -193,16 +211,16 @@ export default function Profile() {
             )}
 
             {/* Navigation Tabs */}
-            <div className="bg-white rounded-lg shadow mb-8">
+            <div className="bg-gray-800 rounded-lg shadow-lg mb-8 border border-gray-700">
               <nav className="flex space-x-8 px-6" aria-label="Tabs">
                 {tabs.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`py-4 px-1 border-b-2 font-medium text-sm ${
+                    className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
                       activeTab === tab.id
-                        ? 'border-blue-500 text-blue-600'
-                        : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                        ? 'border-blue-500 text-blue-400'
+                        : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600'
                     }`}
                   >
                     <div className="flex items-center space-x-2">
@@ -217,7 +235,7 @@ export default function Profile() {
             </div>
 
             {/* Tab Content */}
-            <div className="bg-white rounded-lg shadow">
+            <div className="bg-gray-800 rounded-lg shadow-lg border border-gray-700">
               {renderTabContent()}
             </div>
           </div>
@@ -237,12 +255,12 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Personal Information</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">Personal Information</h2>
       
       <form onSubmit={onSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="first_name" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="first_name" className="block text-sm font-medium text-gray-200 mb-2">
               First Name
             </label>
             <input
@@ -252,12 +270,12 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
               value={form.first_name}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
             />
           </div>
 
           <div>
-            <label htmlFor="last_name" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="last_name" className="block text-sm font-medium text-gray-200 mb-2">
               Last Name
             </label>
             <input
@@ -267,12 +285,12 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
               value={form.last_name}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
             />
           </div>
 
           <div>
-            <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="username" className="block text-sm font-medium text-gray-200 mb-2">
               Username
             </label>
             <input
@@ -282,12 +300,12 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
               value={form.username}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-200 mb-2">
               Email
             </label>
             <input
@@ -297,12 +315,12 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
               value={form.email}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
             />
           </div>
 
           <div>
-            <label htmlFor="institution" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="institution" className="block text-sm font-medium text-gray-200 mb-2">
               Institution
             </label>
             <input
@@ -311,12 +329,12 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
               name="institution"
               value={form.institution}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
             />
           </div>
 
           <div>
-            <label htmlFor="education_level" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="education_level" className="block text-sm font-medium text-gray-200 mb-2">
               Education Level
             </label>
             <select
@@ -324,7 +342,7 @@ function ProfileTab({ form, setForm, onSubmit, loading }) {
               name="education_level"
               value={form.education_level}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white text-gray-200"
             >
               <option value="">Select Level</option>
               <option value="JHS">Junior High School</option>
@@ -360,11 +378,11 @@ function PasswordTab({ form, setForm, onSubmit, loading }) {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Change Password</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">Change Password</h2>
       
       <form onSubmit={onSubmit} className="space-y-6">
         <div>
-          <label htmlFor="current_password" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="current_password" className="block text-sm font-medium text-gray-200 mb-2">
             Current Password
           </label>
           <input
@@ -374,12 +392,12 @@ function PasswordTab({ form, setForm, onSubmit, loading }) {
             value={form.current_password}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
           />
         </div>
 
         <div>
-          <label htmlFor="new_password" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="new_password" className="block text-sm font-medium text-gray-200 mb-2">
             New Password
           </label>
           <input
@@ -390,7 +408,7 @@ function PasswordTab({ form, setForm, onSubmit, loading }) {
             onChange={handleChange}
             required
             minLength="6"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
           />
         </div>
 
@@ -406,7 +424,7 @@ function PasswordTab({ form, setForm, onSubmit, loading }) {
             onChange={handleChange}
             required
             minLength="6"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white placeholder-gray-400"
           />
         </div>
 
@@ -428,72 +446,72 @@ function PasswordTab({ form, setForm, onSubmit, loading }) {
 function ActivityTab({ activity }) {
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Recent Activity</h2>
+      <h2 className="text-2xl font-bold text-white mb-6">Recent Activity</h2>
       
       <div className="space-y-8">
         {/* Quiz Attempts */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Quiz Attempts</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">Recent Quiz Attempts</h3>
           {activity.quizAttempts.length > 0 ? (
             <div className="space-y-3">
               {activity.quizAttempts.map((attempt) => (
-                <div key={attempt.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={attempt.id} className="flex items-center justify-between p-3 bg-gray-700 rounded-lg border border-gray-600">
                   <div>
-                    <h4 className="font-medium text-gray-900">{attempt.quiz_title}</h4>
-                    <p className="text-sm text-gray-600">Score: {attempt.score}%</p>
+                    <h4 className="font-medium text-white">{attempt.quiz_title}</h4>
+                    <p className="text-sm text-gray-300">Score: {attempt.score}%</p>
                   </div>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-gray-400">
                     {formatDate(attempt.completed_at)}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-gray-500 text-center py-4">No quiz attempts yet.</p>
+            <p className="text-gray-400 text-center py-4">No quiz attempts yet.</p>
           )}
         </div>
 
         {/* Downloads */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Downloads</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">Recent Downloads</h3>
           {activity.downloads.length > 0 ? (
             <div className="space-y-3">
               {activity.downloads.map((download) => (
-                <div key={download.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={download.id} className="flex items-center justify-between p-3 bg-gray-700 rounded-lg border border-gray-600">
                   <div>
-                    <h4 className="font-medium text-gray-900">{download.title}</h4>
-                    <p className="text-sm text-gray-600">{download.subject}</p>
+                    <h4 className="font-medium text-white">{download.title}</h4>
+                    <p className="text-sm text-gray-300">{download.subject}</p>
                   </div>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-gray-400">
                     {formatDate(download.downloaded_at)}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-gray-500 text-center py-4">No downloads yet.</p>
+            <p className="text-gray-400 text-center py-4">No downloads yet.</p>
           )}
         </div>
 
         {/* Comments */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Comments</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">Recent Comments</h3>
           {activity.comments.length > 0 ? (
             <div className="space-y-3">
               {activity.comments.map((comment) => (
-                <div key={comment.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={comment.id} className="flex items-center justify-between p-3 bg-gray-700 rounded-lg border border-gray-600">
                   <div>
-                    <h4 className="font-medium text-gray-900">{comment.blog_title}</h4>
-                    <p className="text-sm text-gray-600">{comment.content.substring(0, 100)}...</p>
+                    <h4 className="font-medium text-white">{comment.blog_title}</h4>
+                    <p className="text-sm text-gray-300">{comment.content.substring(0, 100)}...</p>
                   </div>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-gray-400">
                     {formatDate(comment.created_at)}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-gray-500 text-center py-4">No comments yet.</p>
+            <p className="text-gray-400 text-center py-4">No comments yet.</p>
           )}
         </div>
       </div>

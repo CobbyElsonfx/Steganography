@@ -94,21 +94,37 @@ export default function BlogEditor({ blog = null, onSave, onCancel }) {
 
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-      // Request a signed upload URL from admin endpoint
-      const signRes = await fetch(`${apiUrl}/api/admin/upload/sign`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ filename: file.name, contentType: file.type })
-      });
-      if (!signRes.ok) throw new Error('Failed to get upload signature');
-      const signData = await signRes.json();
+      
+      // Create FormData for direct upload
+      const formData = new FormData();
+      formData.append('image', file);
 
-      // For now we use the signedUrl directly per backend mock implementation
-      const signedUrl = signData.data?.signedUrl || signData.signedUrl;
-      if (!signedUrl) throw new Error('Invalid signed URL response');
-      setImageUrl(signedUrl);
+      // Upload directly to our backend endpoint
+      const uploadRes = await fetch(`${apiUrl}/api/admin/upload/image`, {
+        method: 'POST',
+        headers: { 
+          'Authorization': `Bearer ${token}` 
+        },
+        body: formData
+      });
+
+      if (!uploadRes.ok) {
+        const errorData = await uploadRes.json();
+        throw new Error(errorData.error || 'Upload failed');
+      }
+
+      const uploadResult = await uploadRes.json();
+      
+      // Set the image URL from Cloudinary response
+      if (uploadResult.success && uploadResult.data?.url) {
+        setImageUrl(uploadResult.data.url);
+      } else {
+        throw new Error('No image URL in upload response');
+      }
+
     } catch (err) {
-      alert('Failed to upload image');
+      console.error('Image upload error:', err);
+      alert(`Failed to upload image: ${err.message}`);
     } finally {
       setImageUploading(false);
     }
@@ -294,7 +310,7 @@ export default function BlogEditor({ blog = null, onSave, onCancel }) {
                   title="Numbered List"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM3 16a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2z"/>
+                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM3 16a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2z"/>
                   </svg>
                 </button>
               </div>

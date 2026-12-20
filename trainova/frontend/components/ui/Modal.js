@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
+import LoadingSpinner from './LoadingSpinner';
 
 const Modal = ({
   isOpen = false,
@@ -124,10 +125,13 @@ const Modal = ({
                   } disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                   {loading ? (
-                    <div className="flex items-center space-x-2">
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                      <span>{confirmButton.loadingLabel || 'Loading...'}</span>
-                    </div>
+                    <LoadingSpinner
+                      size="xs"
+                      color="white"
+                      variant="inline"
+                      label={confirmButton.loadingLabel || 'Loading...'}
+                      showLabel={true}
+                    />
                   ) : (
                     confirmButton.label
                   )}
